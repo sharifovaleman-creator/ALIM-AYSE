@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400&display=swap" rel="stylesheet">
+<title>ALIM & AYSE</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #f8d7da, #fce4ec);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Poppins', sans-serif;
+    overflow: hidden;
+    user-select: none;
+}
+
+/* ── BOOK ── */
+.book {
+    width: 300px;
+    height: 470px;
+    position: relative;
+    perspective: 1400px;
+}
+
+/* ── PAGE: has front + back face ── */
+.page {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    transition: transform 0.9s cubic-bezier(0.645, 0.045, 0.355, 1.000);
+    z-index: 0;
+}
+
+/* stacking order: p1 on top */
+#p1 { z-index: 3; }
+#p2 { z-index: 2; }
+#p3 { z-index: 1; }
+
+/* flipped */
+.page.flipped { transform: rotateY(-180deg); }
+
+/* ── FACE (front & back) ── */
+.face {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    border-radius: 4px 12px 12px 4px;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 4px 6px 24px rgba(0,0,0,0.16);
+}
+
+.face.back {
+    transform: rotateY(180deg);
+    border-radius: 12px 4px 4px 12px;
+    background: #fff5f8;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: -1;
+}
+
+/* ── IMAGE: taller + full cover ── */
+.face img {
+    width: 100%;
+    height: 84%;
+    object-fit: cover;
+    object-position: center center;
+    display: block;
+}
+
+/* ── TEXT ── */
+.face .text {
+    padding: 16px 18px 12px;
+    text-align: center;
+}
+
+.title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 28px;
+    color: #d6336c;
+    line-height: 1.25;
+    margin-bottom: 6px;
+}
+
+.subtitle {
+    font-size: 13px;
+    color: #888;
+    font-weight: 300;
+    line-height: 1.6;
+}
+
+/* back text */
+.face.back .inner {
+    text-align: center;
+    padding: 24px;
+}
+
+.face.back .title { font-size: 26px; color: #e91e8c; }
+
+/* ── NAVIGATION ── */
+.nav {
+    display: flex;
+    gap: 14px;
+    margin-top: 20px;
+}
+
+.nav button {
+    background: rgba(255,255,255,0.78);
+    border: 1.5px solid #f48fb1;
+    color: #c2185b;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    padding: 8px 24px;
+    border-radius: 30px;
+    cursor: pointer;
+    backdrop-filter: blur(6px);
+    transition: background 0.2s, transform 0.15s, box-shadow 0.2s;
+    box-shadow: 0 2px 10px rgba(194,24,91,0.12);
+}
+
+.nav button:hover:not(:disabled) {
+    background: #fff;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(194,24,91,0.18);
+}
+
+.nav button:disabled {
+    opacity: 0.32;
+    cursor: default;
+}
+
+/* ── DOTS ── */
+.dots {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: rgba(194,24,91,0.22);
+    transition: background 0.3s, transform 0.3s;
+}
+.dot.active {
+    background: #d6336c;
+    transform: scale(1.4);
+}
+
+/* ── HEARTS ── */
+.heart {
+    position: fixed;
+    bottom: -40px;
+    pointer-events: none;
+    animation: floatUp linear forwards;
+    opacity: 0;
+}
+
+@keyframes floatUp {
+    0%   { transform: translateY(0) scale(1);      opacity: 0; }
+    8%   { opacity: 1; }
+    90%  { opacity: 0.7; }
+    100% { transform: translateY(-108vh) scale(0.8); opacity: 0; }
+}
+.page {
+    z-index: 0;
+}
+
+.page.active {
+    z-index: 10;
+}
+
+.page.flipped {
+    z-index: 1;
+}
+</style>
+</head>
+<body>
+<audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+<div class="book">
+
+    <!-- PAGE 1 -->
+    <div class="page" id="p1">
+        <div class="face front">
+            <img src="img.jpg" alt="Sevgi 1">
+            <div class="text">
+                <div class="title">Diplôme d'Amour 💌</div>
+                <p class="subtitle">Sevgi bir təsadüf deyil...</p>
+            </div>
+        </div>
+        <div class="face back">
+            <div class="inner">
+                <div class="title">✦ Növbəti fəsil ✦</div>
+                <p class="subtitle">Birlikdə yazılan hekayə<br>heç vaxt bitməz 🌸</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 2 -->
+    <div class="page" id="p2">
+        <div class="face front">
+            <img src="img1.jpg" alt="Sevgi 2">
+            <div class="text">
+                <div class="title">Toujours ensemble</div>
+                <p class="subtitle">Hər an birlikdə olmaq üçün ✨</p>
+            </div>
+        </div>
+        <div class="face back">
+            <div class="inner">
+                <div class="title">✦ Son fəsil ✦</div>
+                <p class="subtitle">Ən gözəl hissə<br>hələ gəlməyib 💫</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- PAGE 3 -->
+    <div class="page" id="p3">
+        <div class="face front">
+            <img src="img2.jpg" alt="Sevgi 3">
+            <div class="text">
+                <div class="title">ALIM ❤️ AYŞE</div>
+                <p class="subtitle">Bu sevgi rəsmi olaraq təsdiqləndi 💍</p>
+            </div>
+        </div>
+        <div class="face back">
+            <div class="inner">
+                <div class="title">Əbədiyyətə qədər 🌹</div>
+                <p class="subtitle">Sonu olmayan bir sevgi...</p>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- Buttons -->
+<div class="nav">
+    <button id="btnPrev" onclick="prevPage()" disabled>◀ Geri</button>
+    <button id="btnNext" onclick="nextPage()">İrəli ▶</button>
+</div>
+
+<!-- Dots -->
+<div class="dots">
+    <div class="dot active" id="d1"></div>
+    <div class="dot" id="d2"></div>
+    <div class="dot" id="d3"></div>
+</div>
+
+<script>
+document.body.addEventListener("click", () => {
+    const music = document.getElementById("bgMusic");
+    music.play();
+}, { once: true });
+document.getElementById('p1').classList.add('active');
+const TOTAL = 3;
+let current = 0; // number of flipped pages
+
+function updateUI() {
+    document.getElementById('btnPrev').disabled = (current === 0);
+    document.getElementById('btnNext').disabled = (current === TOTAL);
+
+    for (let i = 1; i <= TOTAL; i++) {
+        document.getElementById('d' + i).classList.remove('active');
+    }
+    // highlight current visible page dot
+    const activeDot = current < TOTAL ? current + 1 : TOTAL;
+    document.getElementById('d' + activeDot).classList.add('active');
+}
+
+function nextPage() {
+    if (current < TOTAL) {
+        current++;
+        
+        const page = document.getElementById('p' + current);
+        page.classList.add('flipped');
+        page.classList.remove('active');
+        
+        if (current < TOTAL) {
+            document.getElementById('p' + (current + 1)).classList.add('active');
+        }
+        
+        updateUI();
+    }
+}
+
+function prevPage() {
+    if (current > 0) {
+        const page = document.getElementById('p' + current);
+        page.classList.remove('flipped');
+        page.classList.add('active');
+        
+        current--;
+        
+        updateUI();
+    }
+}
+
+// Floating hearts
+const EMOJIS = ['❤', '💕', '💖', '💗', '🌸', '✨'];
+function createHeart() {
+    const h = document.createElement('div');
+    h.className = 'heart';
+    h.textContent = EMOJIS[Math.floor(Math.random() * EMOJIS.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.fontSize = (10 + Math.random() * 16) + 'px';
+    const dur = 5 + Math.random() * 5;
+    h.style.animationDuration = dur + 's';
+    document.body.appendChild(h);
+    setTimeout(() => h.remove(), dur * 1000 + 100);
+}
+setInterval(createHeart, 500);
+</script>
+</body>
+</html>
